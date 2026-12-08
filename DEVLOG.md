@@ -4,7 +4,43 @@ Registro do que foi implementado, do que foi verificado, dos problemas encontrad
 
 **Regra deste diário:** nada é marcado como "testado" sem ter sido executado no Godot. Neste ambiente não há Godot, então as alterações abaixo foram verificadas por leitura de código e por um verificador de referências (caminhos `res://` e UIDs). A execução no editor é feita pelo desenvolvedor.
 
+## Etapa 2 — Fundação (2026-12-08)
+
+Branch `claude/etapa-2-fundacao`, empilhada sobre `claude/etapa-1-estabilizacao`. Só infraestrutura: nenhum sistema que já funcionava foi substituído e nenhuma regra de gameplay foi decidida.
+
+### Implementado
+| Sistema | O que faz | Arquivos |
+|---------|-----------|----------|
+| Transição entre cenas | `SceneManager.change_scene(path, spawn_id)`: fade, input bloqueado durante a troca, grava `cena_atual` | `Scripts/singletons/SceneManager.gd` (autoload) |
+| Pontos de spawn | `SpawnPoint` (Marker2D com `spawn_id` e `facing`). O jogador nasce no spawn pedido > posição salva > posição do editor | `Scripts/SpawnPoint.gd`, `player.gd` |
+| Portal | `portal_teste.gd` usa o SceneManager; novo export `spawn_id_destino` (vazio = comportamento antigo) | `Scripts/portal_teste.gd` |
+| Persistência | `save_game` grava a cena atual sempre que o jogador está em cena (qualquer mapa) | `GameManager.gd` |
+| Interação | `Interactable` (Area2D): sinal `interacted`, aviso "[E] texto", prioridade/mais próximo, bloqueado com jogo pausado ou em transição | `Scripts/Interaction/Interactable.gd` |
+| Áudio | `AudioManager`: `play_music` com crossfade (bus `Musica`), `play_sfx` com pool de 8 (bus `SFX`), `stop_music` | `Scripts/singletons/AudioManager.gd` (autoload) |
+| Perfil de vida | `LifeProfiles` (3 perfis) e campo `perfil_vida` no save (vazio por padrão), `get/set_life_profile` | `Scripts/Principal/LifeProfiles.gd`, `GameManager.gd` |
+
+### Verificado (por leitura e ferramenta)
+- Verificador de referências: 0 caminhos ou UIDs reais quebrados (4 avisos são exemplos dentro de comentários).
+- Indentação só com tabs nos arquivos novos e alterados.
+- Não foi possível obter um Godot para validar sintaxe e execução neste ambiente.
+
+### NÃO verificado (precisa rodar no Godot)
+- O projeto abre sem erros de script (atenção a `SceneManager`, `AudioManager`, `SpawnPoint`, `Interactable` e `LifeProfiles`, que são novos).
+- Portal do `principal.tscn` ainda leva ao `quarto_amigo.tscn`, com fade, e o jogador aparece no lugar do editor.
+- Com um `SpawnPoint` de `spawn_id` igual ao `spawn_id_destino` do portal, o jogador aparece nele.
+- Salvar em outro mapa e usar Continuar volta nesse mapa.
+- `Interactable` em uma cena de teste: aviso aparece, `interacted` dispara, dois sobrepostos disparam só um.
+- `AudioManager.play_music("verdant_grove")` toca e o volume das Opções continua valendo.
+- Ao abrir o projeto, o Godot gera arquivos `.uid` novos para os scripts: eles devem ser commitados.
+
+### Decisões pendentes (dependem de aprovação)
+- Como o perfil de vida é definido (sorteio no nascimento ou escolha do jogador) e o que cada perfil muda no jogo.
+- Migrar cama, luzes e NPC para o `Interactable` (hoje seguem funcionando como estão).
+- Migrar `tela_resumo` e o fluxo da cama para o `SceneManager`.
+
 ## Etapa 1 — Estabilização (2026-12-08)
+
+**Status:** testada no Godot pelo desenvolvedor (2026-12-08), sem problemas encontrados. A lista "NÃO verificado" abaixo é o roteiro que ele seguiu.
 
 ### Implementado
 | # | Correção | Arquivos |
