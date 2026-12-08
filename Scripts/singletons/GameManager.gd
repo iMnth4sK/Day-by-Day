@@ -98,6 +98,11 @@ func save_game(is_autosave: bool = false):
 	var player = get_tree().get_first_node_in_group(PLAYER_GROUP)
 	if player:
 		player.save_player_data()
+		# Com o jogador em cena, a cena atual é a cena do save (qualquer mapa).
+		# Sem jogador (tela de resumo, menus) a cena salva não é sobrescrita.
+		var cena = get_tree().current_scene
+		if cena != null and cena.scene_file_path != "":
+			database["cena_atual"] = cena.scene_file_path
 
 	# 2️⃣ Pega dados do tempo
 	database["time"] = GameTime.get_save_data()

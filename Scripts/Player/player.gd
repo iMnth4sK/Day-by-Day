@@ -32,7 +32,13 @@ func _ready():
 	print("--- PLAYER CARREGANDO ---")
 	print("Posição original do Editor:", global_position)
 	
-	if GameManager and GameManager.database.has("posicao_player"):
+	# Prioridade: 1) spawn pedido por uma transição de cena, 2) posição salva,
+	# 3) posição definida no editor.
+	var spawn_resolvido: bool = SceneManager.resolve_spawn(self)
+
+	if spawn_resolvido:
+		print("📍 Player posicionado no ponto de spawn:", global_position)
+	elif GameManager and GameManager.database.has("posicao_player"):
 		var pos_salva = GameManager.database["posicao_player"]
 		print("🔍 GameManager tem a posição salva:", pos_salva)
 		
@@ -67,6 +73,11 @@ func _ready():
 	GameManager.game_ready = true
 	
 func _physics_process(delta):
+	# Parado durante o fade de uma transição de cena
+	if SceneManager.is_changing:
+		velocity = Vector2.ZERO
+		return
+
 	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var is_running = Input.is_action_pressed("shift") and input_dir != Vector2.ZERO and can_run
 	
