@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://d4l5hi2t6b7qx" path="res://Scenes/UI/hud.tscn" id="8_bm6xu"]
 [ext_resource type="Script" uid="uid://bjw6s5ver7pli" path="res://Scripts/UI/IlumincaoGlobal.gd" id="9_b5rev"]
 [ext_resource type="Script" uid="uid://cnyp27gi5dhcg" path="res://Scripts/OnOffLight.gd" id="11_vncdq"]
+[ext_resource type="PackedScene" uid="uid://dhlkw35gidffa" path="res://Scenes/Comodos/portal_teste.tscn" id="12_bqhu4"]
+[ext_resource type="PackedScene" uid="uid://bt470dbuer5pv" path="res://Scenes/NPC/NPC.tscn" id="13_2vwgl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bm6xu"]
 bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
@@ -1610,6 +1612,7 @@ position = Vector2(639, 356)
 position = Vector2(520, 305)
 
 [node name="HUD" parent="." unique_id=1312395184 instance=ExtResource("8_bm6xu")]
+visible = false
 
 [node name="IluminacaoGlobal" type="CanvasModulate" parent="." unique_id=1786424504]
 script = ExtResource("9_b5rev")
@@ -1641,3 +1644,9 @@ shape = SubResource("RectangleShape2D_vncdq")
 position = Vector2(632, 343)
 enabled = false
 texture = SubResource("GradientTexture2D_bqhu4")
+
+[node name="PortalTeste" parent="." unique_id=2141324737 instance=ExtResource("12_bqhu4")]
+position = Vector2(627, 461)
+
+[node name="CharacterBody2D" parent="." unique_id=930602612 instance=ExtResource("13_2vwgl")]
+position = Vector2(563, 403)
