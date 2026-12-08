@@ -1,0 +1,52 @@
+# Day by Day — Diário de desenvolvimento
+
+Registro do que foi implementado, do que foi verificado, dos problemas encontrados e do que falta.
+
+**Regra deste diário:** nada é marcado como "testado" sem ter sido executado no Godot. Neste ambiente não há Godot, então as alterações abaixo foram verificadas por leitura de código e por um verificador de referências (caminhos `res://` e UIDs). A execução no editor é feita pelo desenvolvedor.
+
+## Etapa 1 — Estabilização (2026-12-08)
+
+### Implementado
+| # | Correção | Arquivos |
+|---|----------|----------|
+| 1 | O carregamento agora abre a cena salva em `cena_atual` (com fallback para `Quarto.tscn` se o caminho não existir) | `Scripts/Main Menu/loading.gd` |
+| 2 | Grupo do jogador unificado em `"Player"`. Antes o save procurava `"player"` e nunca achava o jogador no Quarto, então a posição não era salva | `GameManager.gd`, `portal_teste.gd`, `principal.tscn`, `quarto_amigo.tscn` |
+| 3 | Tela de slots não quebra mais com save corrompido ou antigo (mostra "Save ilegível") | `Scripts/Principal/SaveSelect.gd` |
+| 4 | Caminhos padrão inexistentes (`Scenes/Jogo principal/...`) trocados por `GameManager.START_SCENE` | `GameManager.gd`, `tela_resumo.gd` |
+| 5 | NPC não esconde mais o HUD inteiro ao se afastar | `Scripts/NPC/character_body_2d.gd` |
+| 6 | Jogo novo cria o arquivo do slot ao confirmar o nome (antes o save era ignorado por `game_ready` falso). Nome vazio vira "Novo Jogador" | `Scripts/Player/NomePlayer.gd` |
+| 7 | Volume geral controla o bus `Master`, música controla o bus `Musica`; ambos são aplicados ao iniciar. Configurações antigas são mescladas com os padrões | `OptionsUI.gd`, `GameManager.gd` |
+| 8 | Esc com o calendário aberto fecha o calendário em vez de despausar o jogo; o calendário não abre por cima do menu de pausa | `PauseUI.gd`, `calendario.gd` |
+| 9 | Removidas conexões de sinal para métodos inexistentes | `MainMenu.tscn`, `DebugMeNU.tscn` |
+| 10 | Pulo agora usa a ação própria `jump` (Espaço); corrida usa a ação `shift`; removido bloco duplicado em `_ready` | `player.gd`, `project.godot` |
+| 11 | Menu de debug (F5) só existe em builds de desenvolvimento | `DebugManager.gd` |
+| 12 | Removido `Scripts/Main Menu/SaveSelect.gd` (stub vazio, sem uso) | — |
+| 13 | Comentário de ritmo do tempo corrigido (1 dia de jogo = 15 min reais) | `GameTime.gd` |
+
+### Verificado (por leitura e ferramenta)
+- Todos os caminhos `res://` e UIDs de cenas e scripts resolvem (0 quebrados).
+- Nenhuma sobra dos padrões antigos (`"player"` minúsculo, `Jogo principal`, `hud.show/hide`, `is_key_pressed`).
+
+### NÃO verificado (precisa rodar no Godot)
+- Ciclo completo: Menu → Novo jogo → nome → quarto → dormir → resumo → salvar → fechar → Continuar.
+- A posição do jogador é restaurada após Continuar.
+- Sliders de volume do menu de opções e do menu de pausa.
+- Esc/Tab com calendário e pausa.
+- Console sem erros ao abrir o menu principal e o menu de debug (F5).
+
+### Problemas conhecidos / decisões pendentes
+- `ConfigManager` (autoload, `config.dat`) é código morto que duplica `GameManager.settings`. Mantido até decisão.
+- Ano de 168 dias no código (21 × 8) versus 161 na nota do commit anterior. Mantido 168.
+- Ritmo do dia (15 min reais) ainda não validado em design.
+- `principal.tscn` e `quarto_amigo.tscn` são cenas de teste sem mapa.
+- Licença: `Assets/Paid/Overworld` e o pacote Bitglow estão no repositório público. Conferir os termos.
+- `transition.tscn` está duplicado (`Scenes/` e `Scenes/FadeInOut/`).
+
+## Próximas etapas (alinhadas à visão original)
+1. **Fundação:** viagem entre cenas com pontos de spawn e persistência de cena e posição; componente genérico de interação; gerenciador de áudio com música e SFX; mundo e jogador estruturados por perfil de vida.
+2. **Estilos de vida:** cidade pequena, cidade grande e interior como experiências distintas (oportunidades, limites, eventos).
+3. **Emoções e personalidade:** estado emocional que altera iluminação, música, diálogos, animação e atividades disponíveis; traços moldados por hábitos e experiências.
+4. **NPCs:** rotinas por horário e calendário, memória de acontecimentos, relacionamentos que evoluem sem depender só de uma barra.
+5. **Fases da vida:** infância, adolescência e vida adulta com atividades e responsabilidades próprias.
+6. **Eventos dinâmicos** ligados a personalidade, emoções, relacionamentos, local e tempo.
+7. **Acabamento:** áudio, interface, controles, exportação e limpeza de licenças.

@@ -18,6 +18,12 @@ func _ready():
 func _unhandled_input(event):
 
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		# Se o calendário estiver aberto, Esc apenas o fecha (ele controla a própria pausa)
+		var calendario = get_parent().get_node_or_null("Calendario")
+		if calendario and calendario.visible:
+			calendario.fechar()
+			get_viewport().set_input_as_handled()
+			return
 		toggle_pause()
 
 func toggle_pause():

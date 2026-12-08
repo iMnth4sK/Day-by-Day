@@ -119,6 +119,5 @@ layout_mode = 1
 [node name="Transition" parent="." unique_id=25476412 instance=ExtResource("2_icfkg")]
 
 [connection signal="pressed" from="VBoxContainer/Iniciar" to="." method="_on_iniciar_pressed"]
-[connection signal="pressed" from="VBoxContainer/Iniciar" to="." method="_on_novo_jogo_pressed"]
 [connection signal="pressed" from="VBoxContainer/Opções" to="." method="_on_opções_pressed"]
 [connection signal="pressed" from="VBoxContainer/Sair" to="." method="_on_sair_pressed"]

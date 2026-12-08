@@ -4,7 +4,7 @@ extends Area2D
 @export_file("*.tscn") var cena_destino: String = "res://Scenes/Comodos/quarto_amigo.tscn"
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("Player"):
 		print("Portal ativado! Limpando posição antiga de spawn...")
 		
 		# Resetamos a posição para ZERO para o Player entender que mudou de mapa andando

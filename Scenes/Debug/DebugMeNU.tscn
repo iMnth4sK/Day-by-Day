@@ -67,4 +67,3 @@ size_flags_horizontal = 3
 text = "Setar Hora"
 
 [connection signal="toggled" from="PanelContainer/VBoxContainer/ToggleAutoSave" to="." method="_on_toggle_auto_save_toggled"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/BtnNextYear" to="." method="_on_btn_add_year_pressed"]

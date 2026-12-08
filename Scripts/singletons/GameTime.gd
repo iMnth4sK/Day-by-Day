@@ -15,8 +15,8 @@ var age := 6
 var life_stage := "child"
 
 # --- CONFIGURAÇÃO DO TEMPO REAL ---
-# 600s / 16h = 37.5s por hora de jogo
-# 37.5s / 6 blocos (de 10 min) = 6.25s por cada 10 minutos no jogo
+# 6.25s reais por bloco de 10 min de jogo = 37.5s por hora de jogo
+# => um dia de 24h dura 900s (15 min) reais. Ritmo ainda a validar no design.
 const SECONDS_PER_10_MIN := 6.25
 var time_accumulator := 0.0
 

@@ -9,13 +9,19 @@ func _ready() -> void:
 
 func _on_button_pressed():
 
-	var player_name = input_name.text
+	var player_name = input_name.text.strip_edges()
+	if player_name.is_empty():
+		player_name = "Novo Jogador"
 
 	# SALVA O NOME NO DATABASE
 	GameManager.database["player_name"] = player_name
 
 	# ESCREVE O SAVE NO DISCO
+	# save_game() ignora chamadas com game_ready falso; aqui o jogo novo precisa
+	# criar o arquivo do slot de imediato (o Loading volta a controlar o flag).
+	GameManager.game_ready = true
 	GameManager.save_game()
+	GameManager.game_ready = false
 
 	await transition.fade_out()
 

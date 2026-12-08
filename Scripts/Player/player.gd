@@ -29,11 +29,6 @@ func save_player_data():
 	GameManager.database["posicao_player"] = global_position
 
 func _ready():
-	sprite_base_y = anim.position.y
-	stamina_bar.max_value = max_stamina
-	stamina_bar.value = current_stamina
-	stamina_bar.hide()
-	
 	print("--- PLAYER CARREGANDO ---")
 	print("Posição original do Editor:", global_position)
 	
@@ -73,7 +68,7 @@ func _ready():
 	
 func _physics_process(delta):
 	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var is_running = Input.is_key_pressed(KEY_SHIFT) and input_dir != Vector2.ZERO and can_run
+	var is_running = Input.is_action_pressed("shift") and input_dir != Vector2.ZERO and can_run
 	
 	if is_running:
 		current_stamina -= stamina_consumption * delta
@@ -163,7 +158,8 @@ func _update_stamina_ui():
 	stamina_bar.modulate = Color.RED if not can_run else Color.WHITE
 
 func _handle_jump(delta):
-	if Input.is_action_just_pressed("ui_accept") and not is_jumping:
+	# Ação própria "jump" (Espaço): Enter/Espaço em botões de menu não fazem mais o personagem pular
+	if Input.is_action_just_pressed("jump") and not is_jumping:
 		is_jumping = true
 		z_velocity = jump_force
 	if is_jumping:

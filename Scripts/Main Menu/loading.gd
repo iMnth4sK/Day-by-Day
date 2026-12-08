@@ -1,12 +1,17 @@
 extends Node
 
-var path = "res://Scenes/Comodos/Quarto.tscn"
+var path = GameManager.START_SCENE
 var loaded = false
 
 @onready var bar = $CanvasLayer/ProgressBar
 
 func _ready():
 	GameState.current_state = GameState.State.LOADING
+
+	# Carrega a cena em que o jogador realmente estava (salva em "cena_atual").
+	# Se o caminho salvo não existir mais, cai na cena inicial.
+	var cena_salva = GameManager.database.get("cena_atual", GameManager.START_SCENE)
+	path = cena_salva if ResourceLoader.exists(cena_salva) else GameManager.START_SCENE
 	GameManager.game_ready = false
 	GameManager.stop_autosave()
 	

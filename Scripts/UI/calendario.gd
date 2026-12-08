@@ -17,6 +17,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			abrir()
 
 func abrir() -> void:
+	# Não abre por cima do menu de pausa nem durante telas que não são de jogo
+	if GameState.current_state != GameState.State.PLAYING:
+		return
 	atualizar_calendario()
 	show()
 	get_tree().paused = true

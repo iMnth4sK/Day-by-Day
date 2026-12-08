@@ -38,15 +38,21 @@ func update_button(button, del_button, slot):
 	if exists:
 
 		var file = FileAccess.open(path, FileAccess.READ)
-		var data = file.get_var()
-		file.close()
+		var data = file.get_var() if file else null
+		if file:
+			file.close()
 
-		button.text = "Slot %d | %s | Dia %d | Idade %d" % [
-			slot,
-			data["player_name"],
-			data["time"]["day"],
-			data["time"]["age"]
-		]
+		# Save corrompido ou de versão antiga não pode quebrar a tela de slots
+		var time_data = data.get("time", {}) if data is Dictionary else {}
+		if data is Dictionary and time_data is Dictionary:
+			button.text = "Slot %d | %s | Dia %d | Idade %d" % [
+				slot,
+				str(data.get("player_name", "Sem nome")),
+				int(time_data.get("day", 1)),
+				int(time_data.get("age", 6))
+			]
+		else:
+			button.text = "Slot %d | Save ilegível" % slot
 
 	else:
 		button.text = "Slot %d — Novo Jogo" % slot

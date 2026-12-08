@@ -16,5 +16,7 @@ func _on_botao_avancar_pressed():
 		GameTime.sleep(8)
 	
 	# Carrega dinamicamente o mapa onde o player dormiu
-	var mapa_para_carregar = GameManager.database.get("cena_atual", "res://Scenes/Jogo principal/quarto_player.tscn")
+	var mapa_para_carregar = GameManager.database.get("cena_atual", GameManager.START_SCENE)
+	if not ResourceLoader.exists(mapa_para_carregar):
+		mapa_para_carregar = GameManager.START_SCENE
 	get_tree().change_scene_to_file(mapa_para_carregar)

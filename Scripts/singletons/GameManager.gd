@@ -1,5 +1,10 @@
 extends Node
 
+# Cena inicial padrão de um jogo novo (e fallback para saves sem cena válida)
+const START_SCENE := "res://Scenes/Comodos/Quarto.tscn"
+# Grupo único do jogador (o mesmo definido em player.tscn e no project.godot)
+const PLAYER_GROUP := "Player"
+
 var settings = {
 	"autosave": true,
 	"master_volume": 1.0,
@@ -58,7 +63,7 @@ func get_default_data():
 		"itens_coletados": 0,
 		"npc_conversa_concluida": false,
 		"posicao_player": Vector2.ZERO,
-		"cena_atual": "res://Scenes/Jogo principal/principal.tscn",
+		"cena_atual": START_SCENE,
 		"time": {
 			"day": 1,
 			"year": 1,
@@ -90,7 +95,7 @@ func save_game(is_autosave: bool = false):
 		return
 
 	# 1️⃣ Pega dados do player
-	var player = get_tree().get_first_node_in_group("player")
+	var player = get_tree().get_first_node_in_group(PLAYER_GROUP)
 	if player:
 		player.save_player_data()
 
@@ -155,14 +160,23 @@ func load_settings():
 		
 	var file = FileAccess.open("user://settings.dat", FileAccess.READ)
 	if file:
-		settings = file.get_var()
+		var loaded = file.get_var()
 		file.close()
-	
+		# Mescla sobre os padrões: arquivos antigos sem alguma chave não quebram nada
+		if loaded is Dictionary:
+			for key in loaded.keys():
+				settings[key] = loaded[key]
+
 	auto_save_enabled = settings.get("autosave", true)
-	
-	# Aplica volume da música carregado
-	var bus_idx = AudioServer.get_bus_index("Musica")
-	if bus_idx != -1:
-		var vol = settings.get("music_volume", 1.0)
-		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(vol))
-		AudioServer.set_bus_mute(bus_idx, vol < 0.01)
+
+	# Aplica volumes salvos (geral -> bus Master, música -> bus Musica)
+	apply_bus_volume("Master", settings.get("master_volume", 1.0))
+	apply_bus_volume("Musica", settings.get("music_volume", 1.0))
+
+# Aplica um volume linear (0.0 a 1.0) a um bus de áudio
+func apply_bus_volume(bus_name: String, linear_volume: float) -> void:
+	var bus_idx = AudioServer.get_bus_index(bus_name)
+	if bus_idx == -1:
+		return
+	AudioServer.set_bus_volume_db(bus_idx, linear_to_db(maxf(linear_volume, 0.0001)))
+	AudioServer.set_bus_mute(bus_idx, linear_volume < 0.01)

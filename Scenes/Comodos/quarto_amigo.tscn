@@ -6,7 +6,7 @@
 
 [node name="quarto_amigo" type="Node2D" unique_id=1829334529]
 
-[node name="Player" parent="." unique_id=890080282 groups=["player"] instance=ExtResource("1_1e1x8")]
+[node name="Player" parent="." unique_id=890080282 instance=ExtResource("1_1e1x8")]
 position = Vector2(646, 362)
 
 [node name="Cama" parent="." unique_id=593541009 instance=ExtResource("2_hamrq")]

@@ -17,19 +17,15 @@ func _ready() -> void:
 		autosave_toggle.toggled.connect(_on_auto_save_toggled)	
 	_mostrar_pagina(geral_page)
 	# Carrega volume salvo
-	geral_slider.value = GameManager.settings.get("master_volume", 0.05)
-	music_slider.value = GameManager.settings["music_volume"]
-	_atualizar_bus_volume("Master", geral_slider.value)
-	
+	# Os sliders são ajustados ANTES de conectar os sinais, para abrir o painel
+	# não disparar salvamentos. O geral controla o bus Master e a música, o bus Musica.
+	geral_slider.value = GameManager.settings.get("master_volume", 1.0)
+	music_slider.value = GameManager.settings.get("music_volume", 1.0)
+	GameManager.apply_bus_volume("Master", geral_slider.value)
+	GameManager.apply_bus_volume("Musica", music_slider.value)
+
 	if not geral_slider.value_changed.is_connected(_on_geral_slider_value_changed):
 		geral_slider.value_changed.connect(_on_geral_slider_value_changed)
-	
-	var bus_idx = AudioServer.get_bus_index("Musica")
-	if bus_idx != -1:
-		AudioServer.set_bus_volume_db(
-			bus_idx,
-			linear_to_db(music_slider.value)
-		)
 	if not music_slider.value_changed.is_connected(_on_music_slider_value_changed):
 		music_slider.value_changed.connect(_on_music_slider_value_changed)
 
@@ -62,30 +58,14 @@ func _on_sistema_pressed():
 # --- ÁUDIO E FECHAR ---
 
 func _on_geral_slider_value_changed(value: float):
-	_atualizar_bus_volume("Musica", music_slider.value)
-	
-	var master_idx = AudioServer.get_bus_index("Master")
-	if master_idx != -1:
-		AudioServer.set_bus_volume_db(master_idx, linear_to_db(1.0)) 
-
-	# 3. Salva no settings.dat
-	GameManager.settings["master_volume"] = value
-	GameManager.save_settings()
-	
-	# SALVA NO SETTINGS.DAT via GameManager
+	# Volume geral = bus Master (afeta música e efeitos sonoros)
+	GameManager.apply_bus_volume("Master", value)
 	GameManager.settings["master_volume"] = value
 	GameManager.save_settings()
 
 func _on_music_slider_value_changed(value: float):
-	var bus_idx = AudioServer.get_bus_index("Musica")
-	if bus_idx != -1:
-		# A MÁGICA: Pega o menor valor entre o slider da música e o slider geral
-		var volume_final = min(value, geral_slider.value)
-		
-		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(volume_final))
-		AudioServer.set_bus_mute(bus_idx, volume_final < 0.01)
-
-	# SALVA CONFIG (Salva o valor real do slider, não o teto)
+	# Volume da música = bus Musica (relativo ao Master, que o Godot já aplica)
+	GameManager.apply_bus_volume("Musica", value)
 	GameManager.settings["music_volume"] = value
 	GameManager.save_settings()
 
@@ -103,10 +83,3 @@ func _on_auto_save_toggled(enabled: bool):
 		GameManager.stop_autosave()
 		print("Autosave desativado")
 		
-func _atualizar_bus_volume(bus_name: String, value: float):
-	var bus_idx = AudioServer.get_bus_index(bus_name)
-	if bus_idx != -1:
-		var volume_final = min(value, geral_slider.value)
-		
-		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(volume_final))
-		AudioServer.set_bus_mute(bus_idx, volume_final < 0.01)

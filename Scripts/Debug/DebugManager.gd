@@ -10,7 +10,11 @@ extends CanvasLayer
 @onready var btn_next_year: Button = $PanelContainer/VBoxContainer/BtnNextYear
 
 func _ready() -> void:
-	visible = false 
+	# O menu de debug (F5) existe apenas em builds de desenvolvimento
+	if not OS.is_debug_build():
+		queue_free()
+		return
+	visible = false
 	_atualizar_ui()
 	
 	# Conexões automáticas dos botões normais

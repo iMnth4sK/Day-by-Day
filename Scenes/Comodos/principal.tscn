@@ -9,7 +9,7 @@
 [node name="principal" type="Node2D" unique_id=885252157]
 scale = Vector2(0.992, 1.301)
 
-[node name="Player" parent="." unique_id=890080282 groups=["player"] instance=ExtResource("1_iatcf")]
+[node name="Player" parent="." unique_id=890080282 instance=ExtResource("1_iatcf")]
 z_index = 1
 position = Vector2(645.28906, 276.8312)
 
