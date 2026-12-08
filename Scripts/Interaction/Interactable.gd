@@ -27,7 +27,7 @@ signal interacted(player: Node2D)
 ## Posição do aviso em relação ao interativo
 @export var prompt_offset: Vector2 = Vector2(0, -28)
 ## Maior prioridade vence quando há sobreposição
-@export var priority: int = 0
+@export var Priority: int = 0
 ## Ação de input que dispara a interação (a ação "interact" já existe no projeto)
 @export var action_name: StringName = &"interact"
 

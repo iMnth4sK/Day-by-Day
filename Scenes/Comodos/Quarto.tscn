@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cnyp27gi5dhcg" path="res://Scripts/OnOffLight.gd" id="11_vncdq"]
 [ext_resource type="PackedScene" uid="uid://dhlkw35gidffa" path="res://Scenes/Comodos/portal_teste.tscn" id="12_bqhu4"]
 [ext_resource type="PackedScene" uid="uid://bt470dbuer5pv" path="res://Scenes/NPC/NPC.tscn" id="13_2vwgl"]
+[ext_resource type="Script" uid="uid://ddf0hhw4ndm70" path="res://Scripts/Interaction/Interactable.gd" id="14_l6r2q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bm6xu"]
 bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
@@ -1574,6 +1575,8 @@ fill = 1
 fill_from = Vector2(0.21176471, 0.15882353)
 fill_to = Vector2(0.9529412, 0.19411765)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w0f3m"]
+
 [node name="Node2D" type="Node2D" unique_id=806488791]
 y_sort_enabled = true
 
@@ -1612,7 +1615,6 @@ position = Vector2(639, 356)
 position = Vector2(520, 305)
 
 [node name="HUD" parent="." unique_id=1312395184 instance=ExtResource("8_bm6xu")]
-visible = false
 
 [node name="IluminacaoGlobal" type="CanvasModulate" parent="." unique_id=1786424504]
 script = ExtResource("9_b5rev")
@@ -1650,3 +1652,17 @@ position = Vector2(627, 461)
 
 [node name="CharacterBody2D" parent="." unique_id=930602612 instance=ExtResource("13_2vwgl")]
 position = Vector2(563, 403)
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=375869048]
+position = Vector2(703, 373)
+script = ExtResource("14_l6r2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1197379052]
+shape = SubResource("CapsuleShape2D_w0f3m")
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=319850332]
+position = Vector2(688, 372)
+script = ExtResource("14_l6r2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=210730975]
+shape = SubResource("CapsuleShape2D_w0f3m")
