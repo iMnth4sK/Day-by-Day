@@ -27,6 +27,7 @@ ConfigManager="*uid://dmxcsq0qvy8am"
 GameState="*uid://uicwniqsl33i"
 Interface="*uid://b8pbulr0lmlkh"
 SceneManager="*res://Scripts/singletons/SceneManager.gd"
+AudioManager="*res://Scripts/singletons/AudioManager.gd"
 
 [display]
 

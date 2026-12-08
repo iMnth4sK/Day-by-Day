@@ -5,6 +5,9 @@ const START_SCENE := "res://Scenes/Comodos/Quarto.tscn"
 # Grupo único do jogador (o mesmo definido em player.tscn e no project.godot)
 const PLAYER_GROUP := "Player"
 
+## Emitido quando o perfil de vida do save atual muda (id de LifeProfiles)
+signal life_profile_changed(id: String)
+
 var settings = {
 	"autosave": true,
 	"master_volume": 1.0,
@@ -64,6 +67,7 @@ func get_default_data():
 		"npc_conversa_concluida": false,
 		"posicao_player": Vector2.ZERO,
 		"cena_atual": START_SCENE,
+		"perfil_vida": LifeProfiles.NONE, # ainda não escolhido (ver LifeProfiles)
 		"time": {
 			"day": 1,
 			"year": 1,
@@ -74,6 +78,19 @@ func get_default_data():
 
 func reset_data():
 	database = get_default_data()
+
+# --- PERFIL DE VIDA ---
+# Id do perfil de vida do save atual ("" = ainda não definido)
+func get_life_profile() -> String:
+	return str(database.get("perfil_vida", LifeProfiles.NONE))
+
+# Define o perfil de vida do save atual (aceita "" para limpar)
+func set_life_profile(id: String) -> void:
+	if id != LifeProfiles.NONE and not LifeProfiles.is_valid(id):
+		push_warning("Perfil de vida inválido: '%s'" % id)
+		return
+	database["perfil_vida"] = id
+	life_profile_changed.emit(id)
 	
 func merge_save_data(defaults: Dictionary, loaded: Dictionary):
 	for key in defaults.keys():
