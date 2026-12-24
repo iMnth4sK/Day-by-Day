@@ -4,6 +4,31 @@ Registro do que foi implementado, do que foi verificado, dos problemas encontrad
 
 **Regra deste diário:** nada é marcado como "testado" sem ter sido executado no Godot. Neste ambiente não há Godot, então as alterações abaixo foram verificadas por leitura de código e por um verificador de referências (caminhos `res://` e UIDs). A execução no editor é feita pelo desenvolvedor.
 
+## Etapa 2b — Migração para o Interactable (2026-12-24)
+
+Branch `claude/migracao-interactable` (empilhada sobre `claude/etapa-2-fundacao`). Um commit por passo.
+
+### Implementado
+| # | Mudança | Arquivos |
+|---|---------|----------|
+| 0 | `priority` volta a ser `priority` (a declaração `Priority` não batia com as leituras `item.priority`) | `Interactable.gd` |
+| 1 | `SceneManager.change_scene(path, spawn_id, fade_time, persist=true)`; com `persist=false` não grava `cena_atual` nem zera a posição | `SceneManager.gd` |
+| 2 | `OnOffLight` estende `Interactable`; foco usa o centro da `CollisionShape2D` (nas luzes do Quarto o Area2D está na origem e a forma deslocada, o que empataria a distância) | `OnOffLight.gd`, `Interactable.gd` |
+| 3 | `InteractionArea` do NPC é um `Interactable` (aviso `[E]` desligado: o balão já avisa); mesmos balões, `npc_conversa_concluida`, `save_game` e esconder diálogo ao sair | `NPC.tscn`, `character_body_2d.gd` |
+| 4 | `Cama` estende `Interactable`; "Não" cancela sem avançar o tempo; sair da área fecha a UI; uma confirmação = um sono; cena e `PontoDeitar` preservados nas duas transições (`persist=false`) | `Cama.gd`, `cama.tscn`, `tela_resumo.gd` |
+
+### Verificado
+- Todos os caminhos `res://` e UIDs resolvem (0 quebrados).
+- Por leitura: com 2+ interativos ao alcance, o acesso `item.priority` falhava em tempo de execução (item sem tipo); agora a propriedade existe.
+
+### NÃO verificado (precisa rodar no Godot; não há Godot neste ambiente)
+- Roteiro de testes na seção 2 do documento de propostas, incluindo: luzes próximas acendendo uma de cada vez; NPC (balão, fala, save, sair da área); cama (Sim, Não, sair da área, duplo clique, acordar no `PontoDeitar` na mesma cena); Continuar depois de dormir.
+
+### Comportamentos que mudam (intencionais)
+- Só o interativo em foco responde ao E (antes, luz e NPC no mesmo alcance respondiam juntos).
+- As luzes passam a mostrar o aviso "[E] Luz"; a cama, "[E] Dormir".
+- Dormir agora tem fade na ida e na volta.
+
 ## Etapa 2 — Fundação (2026-12-08)
 
 Branch `claude/etapa-2-fundacao`, empilhada sobre `claude/etapa-1-estabilizacao`. Só infraestrutura: nenhum sistema que já funcionava foi substituído e nenhuma regra de gameplay foi decidida.
