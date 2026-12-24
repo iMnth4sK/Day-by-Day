@@ -75,6 +75,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _process(_delta: float) -> void:
 	_prompt.text = "[E] %s" % prompt_text
+	_prompt.position = to_local(get_focus_position()) + prompt_offset
 	_prompt.visible = show_prompt and _can_interact() and _get_focused() == self
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -84,6 +85,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	interact()
+
+## Ponto usado para desempatar o foco e posicionar o aviso: o centro do primeiro
+## CollisionShape2D filho (o Area2D pode estar na origem da cena com a forma deslocada).
+func get_focus_position() -> Vector2:
+	for child in get_children():
+		if child is CollisionShape2D:
+			return (child as CollisionShape2D).global_position
+	return global_position
 
 ## Dispara a interação por código (também usada pelo input)
 func interact() -> void:
@@ -100,7 +109,7 @@ static func _get_focused() -> Interactable:
 	for item in _in_range:
 		if not is_instance_valid(item) or not item.enabled or item._player == null:
 			continue
-		var dist: float = item.global_position.distance_to(item._player.global_position)
+		var dist: float = item.get_focus_position().distance_to(item._player.global_position)
 		if best == null or item.priority > best.priority \
 				or (item.priority == best.priority and dist < best_dist):
 			best = item

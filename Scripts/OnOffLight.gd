@@ -1,24 +1,19 @@
-extends Area2D
+extends Interactable
+## Interruptor de luz. Cada instância controla a sua própria luz.
+## Com vários interativos próximos, só o que está em foco (maior prioridade, depois o
+## mais próximo) é acionado por vez.
 
 # Arraste o nó do seu PointLight2D para esta variável no Inspector!
 @export var luz_associada: PointLight2D
 
-var player_perto := false
+func _init() -> void:
+	prompt_text = "Luz"
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	super()
+	interacted.connect(_on_interacted)
 
-func _input(event: InputEvent) -> void:
-	if player_perto and event.is_action_pressed("interact"):
-		if luz_associada:
-			luz_associada.enabled = !luz_associada.enabled
-			print("Luz alternada!")
-
-func _on_body_entered(body: Node) -> void:
-	if body.is_in_group("Player") or body.name == "Player":
-		player_perto = true
-
-func _on_body_exited(body: Node) -> void:
-	if body.is_in_group("Player") or body.name == "Player":
-		player_perto = false
+func _on_interacted(_player: Node2D) -> void:
+	if luz_associada:
+		luz_associada.enabled = !luz_associada.enabled
+		print("Luz alternada!")
