@@ -6,24 +6,22 @@ var can_interact = false
 @onready var chat_label = $ChatAnchor/PanelContainer/MarginContainer/Label
 @onready var dialogue_ui = get_parent().get_node_or_null("DialogueUI")
 
+# A InteractionArea é um Interactable (show_prompt desligado: o balão abaixo já avisa).
 # Quando o jogador entra na área
-func _on_interaction_area_body_entered(body):
-	if body.name == "Player":
-		can_interact = true
-		show_floating_message("Aperte E para falar")
+func _on_interaction_area_player_entered(_player):
+	can_interact = true
+	show_floating_message("Aperte E para falar")
 
 # Quando o jogador sai da área
-func _on_interaction_area_body_exited(body):
-	if body.name == "Player":
-		can_interact = false
-		chat_label.hide()
-		# Esconde a UI de diálogo se o jogador se afastar (o HUD nunca é escondido)
-		if dialogue_ui: dialogue_ui.hide()
+func _on_interaction_area_player_exited(_player):
+	can_interact = false
+	chat_label.hide()
+	# Esconde a UI de diálogo se o jogador se afastar (o HUD nunca é escondido)
+	if dialogue_ui: dialogue_ui.hide()
 
-# Detecta a tecla de interação
-func _input(event):
-	if can_interact and event.is_action_pressed("interact"):
-		interact_with_npc()
+# O Interactable detecta a tecla de interação (só quando este NPC está em foco)
+func _on_interaction_area_interacted(_player):
+	interact_with_npc()
 
 # Lógica principal da interação
 func interact_with_npc():

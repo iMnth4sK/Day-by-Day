@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bt470dbuer5pv"]
 
 [ext_resource type="Script" uid="uid://ds1rwdgnoqn4l" path="res://Scripts/NPC/character_body_2d.gd" id="1_88kja"]
+[ext_resource type="Script" uid="uid://ddf0hhw4ndm70" path="res://Scripts/Interaction/Interactable.gd" id="2_intr"]
 [ext_resource type="Texture2D" uid="uid://cg5c4tufuimtu" path="res://Art/16x32/16x32 Idle-Sheet.png" id="1_f50pn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ij6vw"]
@@ -59,6 +60,9 @@ autoplay = "default"
 frame_progress = 0.009054787
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=344388724]
+script = ExtResource("2_intr")
+prompt_text = "Falar"
+show_prompt = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1704292457]
 shape = SubResource("CapsuleShape2D_qp52p")
@@ -79,5 +83,6 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 
-[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
-[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]
+[connection signal="player_entered" from="InteractionArea" to="." method="_on_interaction_area_player_entered"]
+[connection signal="player_exited" from="InteractionArea" to="." method="_on_interaction_area_player_exited"]
+[connection signal="interacted" from="InteractionArea" to="." method="_on_interaction_area_interacted"]
