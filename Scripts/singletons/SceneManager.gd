@@ -36,7 +36,10 @@ func _ready() -> void:
 	_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 ## Troca para outra cena com fade. spawn_id (opcional) escolhe o SpawnPoint de destino.
-func change_scene(path: String, spawn_id: String = "", fade_time: float = 0.35) -> void:
+## persist = true (padrão): a cena nova vira a "cena_atual" do save e a posição salva é
+## zerada. Use persist = false para telas que não são mapas (ex.: resumo do sono) ou
+## quando o destino é um mapa cuja cena e posição já estão salvas (ex.: acordar na cama).
+func change_scene(path: String, spawn_id: String = "", fade_time: float = 0.35, persist: bool = true) -> void:
 	if is_changing:
 		return
 	if not ResourceLoader.exists(path):
@@ -63,8 +66,9 @@ func change_scene(path: String, spawn_id: String = "", fade_time: float = 0.35) 
 
 	# Persistência: o save sempre sabe em qual cena o jogador está.
 	# A posição antiga não vale mais na cena nova; o spawn (ou o editor) decide.
-	GameManager.database["cena_atual"] = path
-	GameManager.database["posicao_player"] = Vector2.ZERO
+	if persist:
+		GameManager.database["cena_atual"] = path
+		GameManager.database["posicao_player"] = Vector2.ZERO
 
 	# A troca efetiva acontece no fim do frame: espera a cena nova ficar pronta
 	# (o Player consome o spawn pendente no próprio _ready).
