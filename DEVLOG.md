@@ -4,6 +4,46 @@ Registro do que foi implementado, do que foi verificado, dos problemas encontrad
 
 **Regra deste diário:** nada é marcado como "testado" sem ter sido executado no Godot. Neste ambiente não há Godot, então as alterações abaixo foram verificadas por leitura de código e por um verificador de referências (caminhos `res://` e UIDs). A execução no editor é feita pelo desenvolvedor.
 
+## Entrega 1 — A Primeira Manhã: casa e rua (2026-12-30)
+
+Branch `claude/primeira-manha` (a partir de `claude/migracao-interactable`). **Escrito sem acesso ao Godot** (a conexão com o editor falhou nesta sessão): nada abaixo foi executado, só conferido por leitura e por verificação de referências.
+
+### Perspectiva: Top-Down 3/4 (decidida pelo autor)
+Convenções que valem para todo cenário daqui em diante:
+- A raiz de cada mapa é um `Node2D` com `y_sort_enabled`. Quem tem Y maior é desenhado na frente.
+- A **origem** de um objeto é o seu ponto de ordenação. A base no chão fica 8 px abaixo da origem (`BlocoProvisorio.ANCORA`), calculado a partir da colisão do jogador (20x12 a 13 px abaixo da origem).
+- Colisão só na **pegada** (a base), nunca no sprite inteiro; assim o jogador passa atrás de árvores, móveis e paredes do fundo.
+- Chão e tapetes usam `z_index` negativo (fora da ordenação por Y). Fundo preto em `z_index = -100`.
+- Parede do fundo (norte) mostra a face; paredes laterais e sul aparecem só como faixa (corte da casa).
+- A câmera é limitada por `LimitesDaCamera` em cada cena.
+- Portas são gatilhos que usam `SceneManager.change_scene(cena, spawn_id)`. O SpawnPoint de destino precisa ficar **fora** do gatilho, senão o jogador volta na hora.
+
+### Implementado
+| # | Mudança | Arquivos |
+|---|---------|----------|
+| 1 | Ferramentas de graybox: `BlocoProvisorio` (@tool; desenha topo e frente, colisão na pegada), `Porta` (@tool), `LimitesDaCamera` | `Scripts/Mundo/*` |
+| 2 | **Sala/cozinha** (384x256): geladeira, bancada, mesa com 4 cadeiras, estante, sofá, mesinha, tapete; portas para o Quarto e para a Rua; `Pontos/` com Marker2D para as rotinas futuras | `Scenes/Comodos/Sala.tscn` |
+| 3 | **Rua** (960x400): casa do jogador, padaria e casa do vizinho (portas fechadas), cercas, calçadas, árvores, banco, postes, limites do mapa; placa "Praça (próxima entrega)" | `Scenes/Mundo/rua_vila.tscn` |
+| 4 | Quarto conectado à sala (`PortaSala` e `SpawnDaSala`); removidas as duas `Area2D` de teste "Interagir" | `Scenes/Comodos/Quarto.tscn` |
+
+Fluxo: Quarto → (porta sul) → Sala (spawn `do_quarto`) → (porta sul) → Rua (spawn `porta_casa`) e o caminho inverso (spawns `da_rua`, `da_sala`).
+
+### Todo o visual é provisório
+Cores neutras e rótulos de texto, **sem direção de arte**. Quando os tilesets e sprites chegarem: cada `BlocoProvisorio` vira `Sprite2D`/TileMapLayer na mesma posição e com a mesma pegada de colisão; `Porta.mostrar_area` desliga o gatilho visível.
+
+### Verificado (por leitura/ferramenta)
+- Todos os caminhos `res://` e UIDs resolvem; nos três `.tscn` tocados não há ExtResource/SubResource sem definição, nem pai de nó inexistente.
+- Os spawns de chegada ficam fora das áreas das portas (conferido pelas coordenadas).
+
+### NÃO verificado (precisa rodar no Godot)
+- Que os scripts `@tool` compilam sem erro e que os blocos aparecem no editor 2D.
+- Roteiro: abrir `Quarto.tscn` e andar até a porta sul → Sala; atravessar a sala e sair pela porta sul → Rua; entrar na casa; voltar ao Quarto. Conferir: fade, posição e direção de chegada, ausência de "quique" na porta, colisões (paredes, mesa, sofá, árvores, cercas), passar atrás/na frente de objetos (árvores, postes, banco), limites da câmera, e que dormir/salvar/Continuar funcionam em cada cena.
+- Console sem erros ao entrar em cada cena (os `.uid` dos scripts novos serão gerados pelo Godot; commitar).
+
+### Problemas conhecidos / observações
+- O jogador está com escala 1,77x no `player.tscn` e o NPC em 1x: tamanhos inconsistentes. Não alterei; resolver quando a arte dos personagens for definida.
+- `portal_teste.tscn/.gd` e `principal.tscn` seguem no projeto sem uso pelo Quarto; limpar depois.
+
 ## Etapa 2b — Migração para o Interactable (2026-12-24)
 
 Branch `claude/migracao-interactable` (empilhada sobre `claude/etapa-2-fundacao`). Um commit por passo.
