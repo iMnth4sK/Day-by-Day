@@ -1,0 +1,259 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Mundo/BlocoProvisorio.gd" id="1_r"]
+[ext_resource type="Script" path="res://Scripts/Mundo/Porta.gd" id="2_r"]
+[ext_resource type="Script" path="res://Scripts/SpawnPoint.gd" id="3_r"]
+[ext_resource type="PackedScene" uid="uid://bigk53s6fjj48" path="res://Scenes/Player/player.tscn" id="4_r"]
+[ext_resource type="PackedScene" uid="uid://d4l5hi2t6b7qx" path="res://Scenes/UI/hud.tscn" id="5_r"]
+[ext_resource type="Script" path="res://Scripts/UI/IlumincaoGlobal.gd" id="6_r"]
+[ext_resource type="Script" path="res://Scripts/Mundo/LimitesDaCamera.gd" id="7_r"]
+
+[node name="Sala" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Fundo" type="ColorRect" parent="."]
+z_index = -100
+offset_left = -600
+offset_top = -600
+offset_right = 1800
+offset_bottom = 1200
+color = Color(0.04, 0.04, 0.05, 1)
+mouse_filter = 2
+
+[node name="PisoSala" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 0
+offset_top = 0
+offset_right = 192
+offset_bottom = 256
+color = Color(0.78, 0.74, 0.68, 1)
+mouse_filter = 2
+
+[node name="PisoCozinha" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 192
+offset_top = 0
+offset_right = 384
+offset_bottom = 256
+color = Color(0.86, 0.85, 0.8, 1)
+mouse_filter = 2
+
+[node name="Tapete" type="ColorRect" parent="."]
+z_index = -9
+offset_left = 20
+offset_top = 112
+offset_right = 148
+offset_bottom = 224
+color = Color(0.66, 0.62, 0.7, 1)
+mouse_filter = 2
+
+[node name="ParedeNorteOeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(32, -8)
+largura = 80
+profundidade = 8
+altura = 32
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="ParedeNorteLeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(256, -8)
+largura = 272
+profundidade = 8
+altura = 32
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="ParedeOeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(-4, 256)
+largura = 8
+profundidade = 272
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="ParedeLeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(388, 256)
+largura = 8
+profundidade = 272
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="ParedeSulOeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(128, 256)
+largura = 272
+profundidade = 8
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="ParedeSulLeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(352, 256)
+largura = 80
+profundidade = 8
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+
+[node name="Geladeira" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(216, 8)
+largura = 24
+profundidade = 16
+altura = 40
+cor_topo = Color(0.86, 0.88, 0.91, 1)
+cor_frente = Color(0.66, 0.69, 0.73, 1)
+rotulo = "Geladeira"
+
+[node name="Bancada" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(304, 8)
+largura = 144
+profundidade = 16
+altura = 16
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Bancada / fogao"
+
+[node name="Mesa" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(296, 132)
+largura = 64
+profundidade = 40
+altura = 14
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Mesa"
+
+[node name="CadeiraN1" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(280, 96)
+largura = 14
+profundidade = 12
+altura = 10
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+
+[node name="CadeiraN2" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(312, 96)
+largura = 14
+profundidade = 12
+altura = 10
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+
+[node name="CadeiraS1" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(280, 160)
+largura = 14
+profundidade = 12
+altura = 10
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+
+[node name="CadeiraS2" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(312, 160)
+largura = 14
+profundidade = 12
+altura = 10
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+
+[node name="Estante" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(36, 8)
+largura = 48
+profundidade = 16
+altura = 48
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Estante"
+
+[node name="Sofa" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(72, 206)
+largura = 88
+profundidade = 24
+altura = 14
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Sofa"
+
+[node name="MesaDeCentro" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(72, 160)
+largura = 40
+profundidade = 20
+altura = 8
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Mesinha"
+
+[node name="PortaQuarto" type="Area2D" parent="."]
+script = ExtResource("2_r")
+position = Vector2(96, 0)
+tamanho = Vector2(40, 32)
+rotulo = "Quarto"
+cor = Color(0.85, 0.55, 0.2, 1)
+cena_destino = "res://Scenes/Comodos/Quarto.tscn"
+spawn_id_destino = "da_sala"
+rect_porta = Rect2(-12, -32, 24, 32)
+
+[node name="PortaRua" type="Area2D" parent="."]
+script = ExtResource("2_r")
+position = Vector2(288, 256)
+tamanho = Vector2(40, 32)
+rotulo = "Rua"
+cor = Color(0.85, 0.55, 0.2, 1)
+cena_destino = "res://Scenes/Mundo/rua_vila.tscn"
+spawn_id_destino = "porta_casa"
+rect_porta = Rect2(-12, -12, 24, 12)
+
+[node name="SpawnDoQuarto" type="Marker2D" parent="."]
+script = ExtResource("3_r")
+position = Vector2(96, 56)
+spawn_id = "do_quarto"
+facing = "down"
+
+[node name="SpawnDaRua" type="Marker2D" parent="."]
+script = ExtResource("3_r")
+position = Vector2(288, 200)
+spawn_id = "da_rua"
+facing = "up"
+
+[node name="Pontos" type="Node2D" parent="."]
+
+[node name="cozinha_fogao" type="Marker2D" parent="Pontos"]
+position = Vector2(304, 40)
+
+[node name="mesa_lugar_mae" type="Marker2D" parent="Pontos"]
+position = Vector2(312, 92)
+
+[node name="mesa_lugar_crianca" type="Marker2D" parent="Pontos"]
+position = Vector2(280, 180)
+
+[node name="sofa_sentar" type="Marker2D" parent="Pontos"]
+position = Vector2(72, 236)
+
+[node name="estante_olhar" type="Marker2D" parent="Pontos"]
+position = Vector2(36, 40)
+
+[node name="Player" parent="." instance=ExtResource("4_r")]
+position = Vector2(96, 56)
+
+[node name="HUD" parent="." instance=ExtResource("5_r")]
+
+[node name="IluminacaoGlobal" type="CanvasModulate" parent="."]
+script = ExtResource("6_r")
+
+[node name="LimitesDaCamera" type="Node" parent="."]
+script = ExtResource("7_r")
+area = Rect2(-64, -40, 512, 336)

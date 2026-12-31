@@ -1,0 +1,416 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Mundo/BlocoProvisorio.gd" id="1_r"]
+[ext_resource type="Script" path="res://Scripts/Mundo/Porta.gd" id="2_r"]
+[ext_resource type="Script" path="res://Scripts/SpawnPoint.gd" id="3_r"]
+[ext_resource type="PackedScene" uid="uid://bigk53s6fjj48" path="res://Scenes/Player/player.tscn" id="4_r"]
+[ext_resource type="PackedScene" uid="uid://d4l5hi2t6b7qx" path="res://Scenes/UI/hud.tscn" id="5_r"]
+[ext_resource type="Script" path="res://Scripts/UI/IlumincaoGlobal.gd" id="6_r"]
+[ext_resource type="Script" path="res://Scripts/Mundo/LimitesDaCamera.gd" id="7_r"]
+
+[node name="RuaVila" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Fundo" type="ColorRect" parent="."]
+z_index = -100
+offset_left = -600
+offset_top = -600
+offset_right = 1800
+offset_bottom = 1200
+color = Color(0.04, 0.04, 0.05, 1)
+mouse_filter = 2
+
+[node name="Grama" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 400
+color = Color(0.55, 0.68, 0.48, 1)
+mouse_filter = 2
+
+[node name="CalcadaNorte" type="ColorRect" parent="."]
+z_index = -9
+offset_left = 0
+offset_top = 140
+offset_right = 960
+offset_bottom = 172
+color = Color(0.8, 0.79, 0.76, 1)
+mouse_filter = 2
+
+[node name="Rua" type="ColorRect" parent="."]
+z_index = -9
+offset_left = 0
+offset_top = 172
+offset_right = 960
+offset_bottom = 260
+color = Color(0.4, 0.4, 0.42, 1)
+mouse_filter = 2
+
+[node name="Faixa0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 8
+offset_top = 214
+offset_right = 40
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa64" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 72
+offset_top = 214
+offset_right = 104
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa128" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 136
+offset_top = 214
+offset_right = 168
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa192" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 200
+offset_top = 214
+offset_right = 232
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa256" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 264
+offset_top = 214
+offset_right = 296
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa320" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 328
+offset_top = 214
+offset_right = 360
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa384" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 392
+offset_top = 214
+offset_right = 424
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa448" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 456
+offset_top = 214
+offset_right = 488
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa512" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 520
+offset_top = 214
+offset_right = 552
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa576" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 584
+offset_top = 214
+offset_right = 616
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa640" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 648
+offset_top = 214
+offset_right = 680
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa704" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 712
+offset_top = 214
+offset_right = 744
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa768" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 776
+offset_top = 214
+offset_right = 808
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa832" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 840
+offset_top = 214
+offset_right = 872
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="Faixa896" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 904
+offset_top = 214
+offset_right = 936
+offset_bottom = 218
+color = Color(0.85, 0.82, 0.55, 1)
+mouse_filter = 2
+
+[node name="CalcadaSul" type="ColorRect" parent="."]
+z_index = -9
+offset_left = 0
+offset_top = 260
+offset_right = 960
+offset_bottom = 284
+color = Color(0.8, 0.79, 0.76, 1)
+mouse_filter = 2
+
+[node name="CasaDoJogador" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(160, 132)
+largura = 160
+profundidade = 64
+altura = 64
+cor_topo = Color(0.58, 0.38, 0.33, 1)
+cor_frente = Color(0.8, 0.74, 0.68, 1)
+rotulo = "Sua casa"
+
+[node name="Padaria" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(480, 132)
+largura = 176
+profundidade = 64
+altura = 64
+cor_topo = Color(0.58, 0.38, 0.33, 1)
+cor_frente = Color(0.8, 0.74, 0.68, 1)
+rotulo = "Padaria"
+
+[node name="CasaDoVizinho" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(800, 132)
+largura = 160
+profundidade = 64
+altura = 64
+cor_topo = Color(0.58, 0.38, 0.33, 1)
+cor_frente = Color(0.8, 0.74, 0.68, 1)
+rotulo = "Vizinho"
+
+[node name="CercaOeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(36, 132)
+largura = 88
+profundidade = 8
+altura = 20
+cor_topo = Color(0.72, 0.67, 0.57, 1)
+cor_frente = Color(0.56, 0.51, 0.43, 1)
+
+[node name="CercaCentro1" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(316, 132)
+largura = 152
+profundidade = 8
+altura = 20
+cor_topo = Color(0.72, 0.67, 0.57, 1)
+cor_frente = Color(0.56, 0.51, 0.43, 1)
+
+[node name="CercaCentro2" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(644, 132)
+largura = 152
+profundidade = 8
+altura = 20
+cor_topo = Color(0.72, 0.67, 0.57, 1)
+cor_frente = Color(0.56, 0.51, 0.43, 1)
+
+[node name="CercaLeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(924, 132)
+largura = 72
+profundidade = 8
+altura = 20
+cor_topo = Color(0.72, 0.67, 0.57, 1)
+cor_frente = Color(0.56, 0.51, 0.43, 1)
+
+[node name="LimiteOeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(-4, 400)
+largura = 8
+profundidade = 416
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+visivel_provisorio = false
+
+[node name="LimiteLeste" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(964, 400)
+largura = 8
+profundidade = 416
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+visivel_provisorio = false
+
+[node name="LimiteSul" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(480, 400)
+largura = 976
+profundidade = 8
+altura = 0
+cor_topo = Color(0.3, 0.3, 0.33, 1)
+cor_frente = Color(0.52, 0.52, 0.56, 1)
+visivel_provisorio = false
+
+[node name="PortaCasa" type="Area2D" parent="."]
+script = ExtResource("2_r")
+position = Vector2(160, 148)
+tamanho = Vector2(28, 24)
+rotulo = "Casa"
+cor = Color(0.85, 0.55, 0.2, 1)
+cena_destino = "res://Scenes/Comodos/Sala.tscn"
+spawn_id_destino = "da_rua"
+rect_porta = Rect2(-12, -30, 24, 34)
+
+[node name="PortaPadaria" type="Area2D" parent="."]
+script = ExtResource("2_r")
+position = Vector2(480, 148)
+tamanho = Vector2(28, 24)
+rotulo = "Padaria"
+cor = Color(0.6, 0.6, 0.62, 1)
+ativa = false
+rect_porta = Rect2(-12, -30, 24, 34)
+
+[node name="PortaVizinho" type="Area2D" parent="."]
+script = ExtResource("2_r")
+position = Vector2(800, 148)
+tamanho = Vector2(28, 24)
+rotulo = "Vizinho"
+cor = Color(0.6, 0.6, 0.62, 1)
+ativa = false
+rect_porta = Rect2(-12, -30, 24, 34)
+
+[node name="PlacaPraca" type="Label" parent="."]
+offset_left = 880
+offset_top = 196
+offset_right = 958
+offset_bottom = 236
+text = "Praca >\n(proxima\nentrega)"
+horizontal_alignment = 1
+z_index = -7
+
+[node name="Arvore1" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(60, 322)
+largura = 22
+profundidade = 16
+altura = 46
+cor_topo = Color(0.45, 0.62, 0.4, 1)
+cor_frente = Color(0.32, 0.45, 0.3, 1)
+
+[node name="Arvore2" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(300, 328)
+largura = 22
+profundidade = 16
+altura = 46
+cor_topo = Color(0.45, 0.62, 0.4, 1)
+cor_frente = Color(0.32, 0.45, 0.3, 1)
+
+[node name="Arvore3" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(620, 322)
+largura = 22
+profundidade = 16
+altura = 46
+cor_topo = Color(0.45, 0.62, 0.4, 1)
+cor_frente = Color(0.32, 0.45, 0.3, 1)
+
+[node name="Arvore4" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(900, 318)
+largura = 22
+profundidade = 16
+altura = 46
+cor_topo = Color(0.45, 0.62, 0.4, 1)
+cor_frente = Color(0.32, 0.45, 0.3, 1)
+
+[node name="Banco" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(330, 166)
+largura = 44
+profundidade = 12
+altura = 10
+cor_topo = Color(0.8, 0.72, 0.6, 1)
+cor_frente = Color(0.62, 0.54, 0.44, 1)
+rotulo = "Banco"
+
+[node name="Poste1" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(400, 164)
+largura = 6
+profundidade = 6
+altura = 56
+cor_topo = Color(0.35, 0.35, 0.38, 1)
+cor_frente = Color(0.25, 0.25, 0.28, 1)
+
+[node name="Poste2" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(700, 164)
+largura = 6
+profundidade = 6
+altura = 56
+cor_topo = Color(0.35, 0.35, 0.38, 1)
+cor_frente = Color(0.25, 0.25, 0.28, 1)
+
+[node name="Caixa" type="StaticBody2D" parent="."]
+script = ExtResource("1_r")
+position = Vector2(240, 166)
+largura = 14
+profundidade = 10
+altura = 22
+cor_topo = Color(0.86, 0.88, 0.91, 1)
+cor_frente = Color(0.66, 0.69, 0.73, 1)
+
+[node name="SpawnPortaCasa" type="Marker2D" parent="."]
+script = ExtResource("3_r")
+position = Vector2(160, 196)
+spawn_id = "porta_casa"
+facing = "down"
+
+[node name="Player" parent="." instance=ExtResource("4_r")]
+position = Vector2(160, 196)
+
+[node name="HUD" parent="." instance=ExtResource("5_r")]
+
+[node name="IluminacaoGlobal" type="CanvasModulate" parent="."]
+script = ExtResource("6_r")
+
+[node name="LimitesDaCamera" type="Node" parent="."]
+script = ExtResource("7_r")
+area = Rect2(0, 0, 960, 400)
